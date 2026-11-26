@@ -1,0 +1,29 @@
+# VERSION VULNERABLE (v0) : root, privileged, tag :latest, secret en clair,
+# aucune limite de ressources, aucune NetworkPolicy.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: api
+  namespace: app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: api
+  template:
+    metadata:
+      labels:
+        app: api
+    spec:
+      containers:
+        - name: api
+          image: ghcr.io/itharhamor/tp-api-manual:latest
+          ports:
+            - containerPort: 80
+          env:
+            - name: API_KEY
+              value: "***REMOVED***"
+          securityContext:
+            runAsUser: 0
+            privileged: true
+            allowPrivilegeEscalation: true
