@@ -27,7 +27,7 @@ spec:
         - name: api
           # Image referencee par DIGEST (immuable).
           # Remplacer __DIGEST__ par le digest affiche dans le Summary du pipeline (scenario T4).
-          image: ghcr.io/itharhamor/tp-devsecops@sha256:__DIGEST__
+          image: ghcr.io/itharhamor/tp-devsecops@sha256:045816a3dc506d9519b261d515a2cb777818f8aaec9ab662a0bdcc35313459ca
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 8080
