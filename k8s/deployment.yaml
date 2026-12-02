@@ -1,10 +1,10 @@
-# VERSION VULNERABLE (v0) : root, privileged, tag :latest, secret en clair,
-# aucune limite de ressources, aucune NetworkPolicy.
 apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: api
   namespace: app
+  labels:
+    app: api
 spec:
   replicas: 1
   selector:
@@ -15,15 +15,43 @@ spec:
       labels:
         app: api
     spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
       containers:
         - name: api
-          image: ghcr.io/itharhamor/tp-api-manual:latest
+          # Image referencee par DIGEST (immuable).
+          # Remplacer __DIGEST__ par le digest affiche dans le Summary du pipeline (scenario T4).
+          image: ghcr.io/itharhamor/tp-devsecops@sha256:__DIGEST__
+          imagePullPolicy: IfNotPresent
           ports:
-            - containerPort: 80
-          env:
-            - name: API_KEY
-              value: "***REMOVED***"
+            - containerPort: 8080
+          envFrom:
+            - secretRef:
+                name: api-secrets
           securityContext:
-            runAsUser: 0
-            privileged: true
-            allowPrivilegeEscalation: true
+            runAsNonRoot: true
+            runAsUser: 10001
+            privileged: false
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "500m"
+              memory: "256Mi"
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        - name: tmp
+          emptyDir: {}
