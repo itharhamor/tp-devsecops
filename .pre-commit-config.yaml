@@ -1,0 +1,9 @@
+# Hook local : utilise le binaire gitleaks installé (brew install gitleaks)
+repos:
+  - repo: local
+    hooks:
+      - id: gitleaks
+        name: gitleaks (detection de secrets)
+        entry: gitleaks git --pre-commit --staged --redact -v
+        language: system
+        pass_filenames: false

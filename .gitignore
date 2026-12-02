@@ -1,0 +1,14 @@
+# Cles privees : ne JAMAIS commiter
+cosign.key
+*.key
+keys.txt
+
+# Secrets dechiffres
+*.dec.yaml
+
+# Rapports locaux
+*-report.json
+trivy-*.json
+sbom*.json
+
+__pycache__/

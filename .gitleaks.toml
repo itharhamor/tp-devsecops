@@ -1,0 +1,6 @@
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Fichiers chiffres SOPS (valeurs ENC[...])"
+paths = ['''k8s/.*\.enc\.yaml$''']

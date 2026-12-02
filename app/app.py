@@ -1,12 +1,14 @@
-"""API REST - VERSION VULNERABLE (v0) - NE PAS UTILISER EN PRODUCTION.
+"""API REST minimale pour le TP DevSecOps.
 
-Probleme volontaire : la cle API est ecrite en dur dans le code source.
+Le secret API_KEY n'est plus dans le code : il est injecte par Kubernetes
+depuis le Secret 'api-secrets' (chiffre dans le depot avec SOPS/Age).
 """
 import json
+import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
-API_KEY = "***REMOVED***"
-PORT = 80
+API_KEY = os.environ.get("API_KEY")
+PORT = int(os.environ.get("PORT", "8080"))
 
 
 class Handler(BaseHTTPRequestHandler):
