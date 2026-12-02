@@ -37,7 +37,7 @@ spec:
           securityContext:
             runAsNonRoot: true
             runAsUser: 10001
-            privileged: true
+            privileged: false
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true
             capabilities:
